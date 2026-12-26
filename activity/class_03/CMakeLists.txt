@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Set the project name and language
-project(Laboratory02 CXX)
+project(Class03 CXX)
 
 # Set the C++ standard to C++17 for modern features. This is good practice.
 set(CMAKE_CXX_STANDARD 17)

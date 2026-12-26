@@ -1,4 +1,4 @@
-# Laboratory 02: Thresholding and Filtering
+# Class 03 activity: Thresholding and Filtering
 
 This directory contains the exercises for the second laboratory session of the Computational Vision course. The main goal is to explore image thresholding, convolution, and various filtering techniques for smoothing and edge detection.
 
@@ -27,7 +27,7 @@ Or use the `docs/instalacao_gpp_opencv_ubuntu` if you use Ubuntu distro.
 
 This project uses CMake to manage the build process. The `CMakeLists.txt` file is configured to automatically find all exercise source files in the `src/` directory and create a separate executable for each one.
 
-To compile all exercises, navigate to the `laboratory_02` directory and run the following commands:
+To compile all exercises, navigate to the `class_03` directory and run the following commands:
 
 ```bash
 # Create a build directory
@@ -51,9 +51,9 @@ After a successful compilation, the `build/` directory will contain the followin
 
 ## How to Run the Exercises
 
-The exercises that load an image (all except `main`) expect to find the sample image at the path `img/imagem.jpg`. Because the executables are run from the `build` directory, you need to execute them from the project's root (`laboratory_02`) for the relative path to work correctly.
+The exercises that load an image (all except `main`) expect to find the sample image at the path `img/imagem.jpg`. Because the executables are run from the `build` directory, you need to execute them from the project's root (`class_03`) for the relative path to work correctly.
 
-**Important:** Make sure you are in the `laboratory_02` directory before running the commands below. If you are inside `build/`, first go back with `cd ..`.
+**Important:** Make sure you are in the `class_03` directory before running the commands below. If you are inside `build/`, first go back with `cd ..`.
 
 ```bash
 # Example of running exercise_02 from the laboratory_01/ directory
@@ -65,7 +65,7 @@ When you run an exercise that displays an image, a window will appear. Press any
 ### Example Workflow
 
 ```bash
-cd /path/to/computational-vision/laboratory/laboratory_02
+cd /path/to/computational-vision/activity/class_03
 
 mkdir build
 
