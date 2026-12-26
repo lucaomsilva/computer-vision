@@ -25,9 +25,9 @@ Before you can build and run these exercises, you need to have the following sof
 3.  The OpenCV library, including the development headers (`-devel` package).
 
 For detailed installation instructions on Fedora, please refer to the guide in this repository:
-`docs/instalacao_gpp_opencv_fedora.md`
+[`docs/instalacao_gpp_opencv_fedora.md`](../../docs/instalacao_gpp_opencv_fedora.md)
 
-Or use the `docs/instalacao_gpp_opencv_ubuntu` if you use Ubuntu distro.
+For Ubuntu, use [`docs/instalacao_gpp_opencv_ubuntu.pdf`](../../docs/instalacao_gpp_opencv_ubuntu.pdf).
 
 ## How to Build the Exercises
 
