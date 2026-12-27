@@ -7,7 +7,7 @@ Course work on computer vision, PPG-CC 2026.1. The code is in C++ with OpenCV.
 | Folder | Assignment |
 |---|---|
 | [`laboratory/laboratory_01`](laboratory/laboratory_01/README.md) | Introduction to OpenCV |
-| `activities/class_03` | Thresholding and filtering |
+| `activity/class_03` | Thresholding and filtering |
 | `laboratory/laboratory_02` | Plate detection with the Hough transform |
 | `project` | Stock control with an ESP32-CAM |
 | [`docs`](docs) | OpenCV installation guides |
