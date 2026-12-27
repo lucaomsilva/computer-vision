@@ -20,10 +20,10 @@ sudo dnf update -y
 
 ### 2. Installing the g++ Compiler and Basic Tools
 
-First, install the C++ compiler and a complete set of development tools. On Fedora, the `Development Tools` group package provides essential utilities like the compiler (g++), linker, and `make`, similar to `build-essential` on Debian/Ubuntu systems.
+First, install the C++ compiler and `make`. On Fedora, the package of the C++ compiler is `gcc-c++`. It also installs the linker.
 
 ```bash
-sudo dnf groupinstall "Development Tools"
+sudo dnf install gcc-c++ make
 ```
 
 It is also very useful to install `CMake` and `pkg-config`. These tools help manage build processes and automatically locate the necessary library files for compilation, especially for projects using OpenCV.
@@ -158,7 +158,7 @@ For any project larger than a single file, the recommended method for building w
 
 *   **Error: `bash: g++: command not found`**
     The g++ compiler is not installed or not in your system's PATH.
-    **Solution:** `sudo dnf groupinstall "Development Tools"`
+    **Solution:** `sudo dnf install gcc-c++`
 
 ### 7. Summary of Main Commands
 
@@ -167,8 +167,7 @@ For any project larger than a single file, the recommended method for building w
 sudo dnf update -y
 
 # Install compiler and build tools
-sudo dnf groupinstall "Development Tools"
-sudo dnf install cmake pkg-config
+sudo dnf install gcc-c++ make cmake pkg-config
 
 # Install OpenCV library and development files
 sudo dnf install opencv opencv-devel

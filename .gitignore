@@ -47,3 +47,7 @@ cmake_install.cmake
 
 # debug information files
 *.dwo
+
+# Extracted datasets and output images
+sel_data/
+**/img/output/
