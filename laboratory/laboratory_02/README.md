@@ -1,83 +1,76 @@
-# Laboratory 02: Thresholding and Filtering
+# Laboratory 02: Plate Detection with the Hough Transform
 
-This directory contains the exercises for the second laboratory session of the Computational Vision course. The main goal is to explore image thresholding, convolution, and various filtering techniques for smoothing and edge detection.
+This laboratory finds the plates in 100 images of food with a Hough transform for circles, written in C++. OpenCV reads the images, filters them and finds the edges.
 
-## Objective
+The assignment is in [`docs/lab02_hough_pratos.pdf`](docs/lab02_hough_pratos.pdf).
 
-This set of exercises builds upon the fundamentals from the previous lab. Each source file focuses on a specific task related to image filtering and analysis.
+## What the Program Does
 
-*   `main.cpp`: Implements the Hough Transform for circle detection in images of food plates.
+`src/main.cpp` reads each image and makes three versions of it: gray, Gaussian filter (9x9) and median filter (5x5). For each version, it runs the transform with 6 radius ranges between 190 and 220 pixels, and draws the circles on the original image.
+
+The result is 18 images for each input image:
+
+```
+img/output/<gray|gaussian|median>/<image>_<minimum radius>_<maximum radius>.jpg
+```
 
 ## Prerequisites
 
-Before you can build and run these exercises, you need to have the following software installed on your system:
-
-1.  A C++ compiler (e.g., g++).
+1.  A C++17 compiler (e.g., g++), `make` and `unzip`.
 2.  `CMake` (version 3.10 or higher).
 3.  The OpenCV library, including the development headers (`-devel` package).
 
-For detailed installation instructions on Fedora, please refer to the guide in this repository:
-`laboratory/laboratory_01/docs/instalacao_gpp_opencv_fedora.md`
+Installation guides: [Fedora](../../docs/install/install_opencv_fedora.md), [Ubuntu](../../docs/install/install_opencv_ubuntu.md).
 
-Or use the `laboratory/laboratory_01/docs/instalacao_gpp_opencv_ubuntu` if you use Ubuntu distro.
+## How to Run
 
-## How to Build the Exercises
-
-This project uses CMake to manage the build process. The `CMakeLists.txt` file is configured to create a executable for the code.
-
-### 1. Prepare the Dataset
-
-The exercises in this lab use a dataset of cell images located in `img/sel_data.zip`. Before building, you must unzip this file. You can do this easily with the provided Makefile target:
+Run the commands from the `laboratory_02` directory. `make` with no target shows all the targets. The commands below compile the program, extract `img/sel_data.zip` and create the output folders.
 
 ```bash
-# Unzip the image files
-make unzip
+make run                        # image 0
+make run IMAGES="0 5 12"        # some images, one after the other
+make run-all JOBS=8             # the 100 images, 8 processes at the same time
+make run-all IMAGES="0 1 2"     # some images, in parallel
 ```
 
-### 2. Compile the code
+The images have the numbers 0 to 100. Number 44 does not exist, so there are 100 images.
 
-After unzip the images, you can compile the code easily with the provided command or Makefile target:
+The program opens no window: look at the files in `img/output/`. If an image cannot be read or saved, the program shows an error and its exit code is not zero.
+
+### Time and Memory
+
+Measured on a PC with 16 threads, with the `Release` build type, which is the default here:
+
+| Command | Time | Memory |
+|---|---|---|
+| `make run` (1 image) | 13 s | |
+| `make run-all JOBS=8`, 8 images | 35 s | 0.5 GB in total |
+
+With 8 processes, each image takes 22 to 35 s, because the processes share the processor. For the 100 images, this gives about 6 to 8 minutes (an estimate, not a measurement).
+
+### Without make
 
 ```bash
-# Create a build directory
-mkdir build
-
-# Navigate into the build directory
-cd build
-
-# Run CMake to configure the project
-cmake ..
-
-# Or use
-# Create the build directory and compile the project
-make build
+cmake -S . -B build
+cmake --build build
+unzip -n img/sel_data.zip -d img
+mkdir -p img/output/gray img/output/gaussian img/output/median
+./build/main 0 5 12
 ```
 
-After a successful compilation, the `build/` directory will contain the following executables:
+## Visual Classification
 
-*   `main`
+[`classification.csv`](classification.csv) has one line for each image. Write the category and, if necessary, a note:
 
-## How to Run the Exercises
+| Category | Meaning in the assignment |
+|---|---|
+| `correct` | The main plate has a good circle |
+| `partial` | There is a detection, but the position, the radius or the number of circles is only partly good |
+| `incorrect` | There is no detection, or it is clearly wrong |
 
-The exercise that load an image expect to find the sample images at the path `img/sel_data/`. Because the executables are run from the `build` directory, you need to execute them from the project's root (`laboratory_02`) for the relative path to work correctly.
-
-**Important:** Make sure you are in the `laboratory_02` directory before running the commands below. If you are inside `build/`, first go back with `cd ..`.
+## Clean
 
 ```bash
-# Example of running main from the laboratory_02/ directory
-./build/main
+make clean           # remove build/ and the extracted images
+make clean-output    # remove img/output/
 ```
-
-When you run an exercise that displays an image, a window will appear. Press *q* key to close it and terminate the program.
-
-### Example Workflow
-
-```bash
-cd /path/to/computational-vision/laboratory/laboratory_02
-
-make unzip
-
-make build
-
-./build/main
-``` 
