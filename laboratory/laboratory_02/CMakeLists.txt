@@ -8,6 +8,13 @@ project(Laboratory02 CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Build with optimization by default. Without it, one image takes 3 times longer.
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+add_compile_options(-Wall -Wextra)
+
 # Find the required OpenCV package.
 # This command finds the headers and libraries for OpenCV.
 find_package(OpenCV REQUIRED)

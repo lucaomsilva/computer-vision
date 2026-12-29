@@ -175,8 +175,31 @@ Mat draw_circle(Mat image, vector<Circle> best_circle, const int limit)
   return result;
 }
 
-int main()
+// Reads the numbers of the images from the arguments. With no argument: image 0.
+bool read_image_numbers(int argc, char** argv, vector<int> &image_numbers)
 {
+  for (int i = 1; i < argc; i++) {
+    string argument = argv[i];
+    if (argument.empty() || argument.size() > 6 || argument.find_first_not_of("0123456789") != string::npos) {
+      cerr << "Error: '" << argument << "' is not the number of an image." << endl;
+      return false;
+    }
+    image_numbers.push_back(stoi(argument));
+  }
+
+  if (image_numbers.empty()) {
+    image_numbers.push_back(0);
+  }
+  return true;
+}
+
+int main(int argc, char** argv)
+{
+  vector<int> image_numbers;
+  if (!read_image_numbers(argc, argv, image_numbers)) {
+    return 2;
+  }
+
   string image_dir_path = "img/sel_data/";
   string output_dir_path = "img/output/";
 
@@ -188,13 +211,16 @@ int main()
     cosTable[theta] = cos(radian);
   }
 
-  int images_lens = 1;
+  int errors = 0;
 
-  for (int image_number = 0; image_number < images_lens; image_number++) {
+  for (int image_number : image_numbers) {
     string image_path = image_dir_path + to_string(image_number) + ".jpg";
     Mat image = import_image(image_path);
 
-    if (image.empty()) continue;
+    if (image.empty()) {
+      errors++;
+      continue;
+    }
 
     vector<Filter> processed_images;
 
@@ -228,11 +254,14 @@ int main()
 
           if (save_process_image(image_circle, process_image_path)) {
             cout << "Saved: " << process_image_path << endl;
+          } else {
+            cerr << "Error: Could not save the image at path: " << process_image_path << endl;
+            errors++;
           }
         }
       }
     }
   }
 
-  return 0;
+  return errors == 0 ? 0 : 1;
 }
