@@ -8,6 +8,13 @@ project(Class03 CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Build with optimization by default. The image loops are much slower without it.
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+add_compile_options(-Wall -Wextra)
+
 # Find the required OpenCV package.
 # This command finds the headers and libraries for OpenCV.
 find_package(OpenCV REQUIRED)
@@ -18,7 +25,7 @@ find_package(OpenCV REQUIRED)
 set(EXERCISE_SOURCES
     src/exercise_01.cpp
     src/exercise_02.cpp
-    # src/exercise_03.cpp
+    src/exercise_03.cpp
 )
 
 # This loop goes through each file in the list above and creates a build target for it.
